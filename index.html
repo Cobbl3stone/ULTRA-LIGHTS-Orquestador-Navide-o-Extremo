@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ULTRA LIGHTS — Orquestador Navideño Extremo</title>
+    <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="brand">
+                <h1>ULTRA LIGHTS <span class="badge">Enterprise • 3000</span></h1>
+                <p class="tag">Luces navideñas — Solo rojo ↔ azul (Regla Suprema)</p>
+            </div>
+
+            <nav class="controls-top" role="navigation" aria-label="Controles principales">
+                <button id="btn-toggle" class="btn primary" aria-pressed="false">Iniciar</button>
+                <button id="btn-stop" class="btn" title="Parada de emergencia">Parar</button>
+                <select id="mode-select" class="select">
+                    <option value="steady">Steady (alternancia simple)</option>
+                    <option value="pulse">Pulse (ritmo)</option>
+                    <option value="rain">Lluvia aleatoria</option>
+                    <option value="march">Marcha (secuencia)</option>
+                    <option value="flicker">Flicker (realista)</option>
+                </select>
+                <input id="speed" class="range" type="range" min="50" max="1000" step="10" value="200" />
+                <label for="speed">Velocidad</label>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="left">
+                <div class="panel panel-lights" aria-live="polite" aria-atomic="true">
+                    <h2 id="panel-title">Cadena de Luces</h2>
+                    <div id="lights" class="lights-grid" aria-hidden="false"></div>
+                    <div class="legend">Pulsa <kbd>Space</kbd> para iniciar/pausar — <kbd>Shift</kbd> + <kbd>D</kbd> debug — escribe <em>SANTA</em> para easter-egg</div>
+                </div>
+
+                <div class="panel panel-sequence">
+                    <h3>Editor de secuencia (drag & drop)</h3>
+                    <div id="sequence-editor" class="sequence-editor">
+                        <ol id="sequence-list" class="sequence-list"></ol>
+                    </div>
+                    <div class="seq-controls">
+                        <button id="seq-add" class="btn">Añadir paso</button>
+                        <button id="seq-clear" class="btn warn">Limpiar</button>
+                        <button id="seq-export" class="btn">Exportar JSON</button>
+                        <button id="seq-import" class="btn">Importar JSON</button>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="right">
+                <div class="panel panel-info">
+                    <h3>Estado</h3>
+                    <ul class="info-list">
+                        <li>Activo: <span id="info-active">No</span></li>
+                        <li>Modo: <span id="info-mode">steady</span></li>
+                        <li>Velocidad (ms): <span id="info-speed">200</span></li>
+                        <li>CPU simulated load: <span id="info-load">0%</span></li>
+                    </ul>
+
+                    <h4>Sonido</h4>
+                    <div class="sound-controls">
+                        <label><input type="checkbox" id="sound-enabled"> Habilitar sonido</label>
+                        <button id="sound-test" class="btn">Test tone</button>
+                    </div>
+
+                    <h4>Persistencia & red</h4>
+                    <div class="net-controls">
+                        <button id="save-config" class="btn">Guardar</button>
+                        <button id="load-config" class="btn">Cargar</button>
+                        <button id="fake-sync" class="btn">Simular sync</button>
+                    </div>
+                </div>
+
+                <div id="debug-panel" class="panel panel-debug oculto" aria-hidden="true">
+                    <h3>Debug Console</h3>
+                    <pre id="debug-log" class="debug-log"></pre>
+                    <div class="debug-actions">
+                        <button id="debug-clear" class="btn">Limpiar</button>
+                    </div>
+                </div>
+
+                <div id="easter-egg" class="panel panel-easter oculto">
+                    <h3>🎅 Modo Santa Supremo 🎅</h3>
+                    <p>Las luces han sido bendecidas por Papá Noel. Regalos virtuales disponibles.</p>
+                    <button id="santa-gift" class="btn primary">Abrir regalo</button>
+                </div>
+            </aside>
+            <!-- ---------------- GAMBLING & PLINKO & BRAINROT ZONE ---------------- -->
+<section id="gambling-zone" class="panel panel-gamble">
+  <h3>⛩️ Casino Festivo — WIN A GAZILLION DOLLARS 🤑🤑🤑</h3>
+  <img src="https://preview.redd.it/iu0ms6q9sit71.jpg?width=640&crop=smart&auto=webp&s=a25650735671f2f73401fd51826dcb37ced343d4">
+  <div class="gamble-top">
+    <div class="wallet">
+      <div>Saldo: <strong id="wallet-balance">1000</strong> créditos</div>
+      <div>Riesgo: <input id="bet-amount" type="number" min="1" value="10"> créditos</div>
+    </div>
+
+    <div class="bet-controls">
+      <label>Tipo:
+        <select id="bet-type">
+          <option value="coin">Moneda (50/50)</option>
+          <option value="red">Apostar a Rojo</option>
+          <option value="blue">Apostar a Azul</option>
+          <option value="plinko">Plinko (mayor riesgo)</option>
+        </select>
+      </label>
+      <button id="place-bet" class="btn primary">Apostar</button>
+      <button id="agent-toggle" class="btn">Agente: OFF</button>
+      <button id="disable-gambling" class="btn warn">Desactivar gambling</button>
+    </div>
+  </div>
+
+  <div class="gamble-middle">
+    <div id="bet-result" class="bet-result">Resultado: —</div>
+    <div class="bets-log">
+      <h4>Registro de apuestas</h4>
+      <pre id="bets-log-pre" class="bets-log-pre"></pre>
+    </div>
+  </div>
+
+  <div class="gamble-bottom">
+    <div class="plinko-panel">
+      <h4>Plinko — tablero experimental</h4>
+      <canvas id="plinko-canvas" width="420" height="320" aria-label="Plinko board"></canvas>
+      <div class="plinko-controls">
+        <button id="plinko-drop" class="btn">Soltar ficha</button>
+        <label>Fichas: <input id="plinko-count" type="number" value="1" min="1" max="10"></label>
+      </div>
+      <div id="plinko-payouts" class="plinko-payouts"></div>
+    </div>
+
+    <div class="brainrot-zone">
+      <h4>Brainrot Visuals (simulado)</h4>
+      <p>Se generarán clips visuales tipo "brainrot" en zonas aleatorias cada X segundos. Puedes desactivar si te marea.</p>
+      <label><input id="brainrot-enabled" type="checkbox" checked> Habilitar brainrot visuals</label>
+      <label>Intervalo (s): <input id="brainrot-interval" type="number" value="18" min="4"></label>
+    </div>
+  </div>
+</section>
+<!-- ------------------------------------------------------------------ -->
+
+        </main>
+
+        <footer class="footer">
+            <small>© Ultra Systems — Demo exagerada — Mantén la regla: luces SOLO rojo/azul</small>
+        </footer>
+    </div>
+
+    <script src="js.js" defer></script>
+</body>
+</html>

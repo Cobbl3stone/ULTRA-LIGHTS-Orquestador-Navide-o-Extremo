@@ -1,0 +1,193 @@
+/* Reset ligero */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body,#lights { height: 100%; }
+
+/* Paleta y layout */
+:root{
+    --bg-1: #09102a;
+    --bg-2: #0f1724;
+    --panel: rgba(255,255,255,0.03);
+    --glass: rgba(255,255,255,0.04);
+    --accent: #63b3ff;
+    --muted: #aab3c4;
+    --card-radius: 12px;
+}
+
+/* Página */
+body {
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    color: #e6eef8;
+    min-height: 100vh;
+    display:flex;
+    align-items:stretch;
+    justify-content:center;
+    padding:20px;
+}
+
+/* App container */
+.app {
+    width: calc(100% - 40px);
+    max-width: 1200px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+/* Header */
+.header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:16px;
+    border-radius: var(--card-radius);
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+.brand h1 { font-size:1.2rem; letter-spacing:0.6px; }
+.badge { font-size:0.7rem; color:var(--muted); margin-left:8px; }
+.controls-top { display:flex; gap:8px; align-items:center; }
+
+/* Buttons and controls */
+.btn {
+    padding:8px 12px;
+    border-radius:8px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    color:inherit;
+    cursor:pointer;
+    transition:transform .12s ease, background .12s;
+}
+.btn:hover { transform:translateY(-2px); background:rgba(255,255,255,0.02); }
+.btn.primary { background: linear-gradient(90deg,#2b6ef6,#1fb6ff); color:white; border:none; }
+.btn.warn { background:#7b2c2c; color:white; border:none; }
+
+.select { padding:8px 10px; border-radius:6px; background:transparent; border:1px solid rgba(255,255,255,0.06); color:inherit; }
+.range { vertical-align:middle; }
+
+/* Main layout */
+.main {
+    display:grid;
+    grid-template-columns: 1fr 320px;
+    gap:18px;
+    align-items:start;
+}
+
+/* Panels */
+.panel {
+    background: var(--panel);
+    padding:14px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+}
+.panel-lights { padding:18px; }
+
+/* Lights grid - muchos adornos */
+.lights-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap:12px;
+    margin-top:12px;
+}
+.bulb {
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at 30% 25%, rgba(255,255,255,0.08), rgba(0,0,0,0.2));
+    border: 3px solid rgba(255,255,255,0.06);
+    transition: box-shadow .12s linear, transform .12s ease;
+    cursor:pointer;
+    position:relative;
+}
+.bulb .filament {
+    width:50%;
+    height:50%;
+    border-radius:50%;
+    transition: background .12s linear, transform .2s;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+.bulb:active { transform: scale(.98); }
+
+/* box-shadows for ON state added via JS classes .on-red / .on-blue */
+
+/* Sequence editor */
+.sequence-editor { background: rgba(0,0,0,0.18); padding:8px; border-radius:8px; min-height:80px; }
+.sequence-list { list-style:none; display:flex; gap:8px; padding:8px; flex-wrap:wrap; }
+.sequence-step {
+    padding:8px 10px; background:rgba(255,255,255,0.03); border-radius:8px; cursor:grab; display:flex; gap:8px; align-items:center;
+    border:1px solid rgba(255,255,255,0.02);
+}
+.sequence-step small { color:var(--muted); }
+
+/* Right side lists */
+.info-list { list-style:none; margin-top:8px; display:grid; gap:6px; color:var(--muted); }
+.sound-controls, .net-controls { margin-top:8px; display:flex; gap:8px; flex-direction:column; }
+
+/* Debug */
+.panel-debug { max-height:240px; overflow:auto; }
+.debug-log { font-family:monospace; font-size:12px; color:#9af7b6; background:transparent; }
+
+/* Easter */
+.panel-easter { text-align:center; background: linear-gradient(90deg,#330011,#331133); }
+
+/* Footer */
+.footer { text-align:center; color:var(--muted); padding:6px; }
+
+/* Visually distinct ON classes (only red/blue allowed for filament backgrounds) */
+.on-red .filament { background: radial-gradient(circle at 30% 25%, #ff6b6b, #c20f0f); box-shadow: 0 0 18px 6px rgba(255,80,80,0.18), inset 0 -3px 12px rgba(0,0,0,0.25); }
+.on-blue .filament { background: radial-gradient(circle at 30% 25%, #74c0ff, #0f5ac2); box-shadow: 0 0 18px 6px rgba(100,160,255,0.16), inset 0 -3px 12px rgba(0,0,0,0.25); }
+
+/* Oculto utility */
+.oculto { display:none !important; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .right { order: 2; }
+}
+
+/* Small helpful keyboard hint styling */
+kbd { background:#111; padding:2px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.04); font-family:monospace; }
+
+/* ---------------- GAMBLING / PLINKO / BRAINROT STYLES ---------------- */
+.panel-gamble { display:block; margin-top:18px; padding:14px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); }
+.gamble-top { display:flex; gap:18px; justify-content:space-between; align-items:center; }
+.wallet { display:flex; gap:12px; align-items:center; color:var(--muted); }
+.bet-controls { display:flex; gap:8px; align-items:center; }
+
+.bet-result { margin:10px 0; padding:10px; background:rgba(0,0,0,0.2); border-radius:8px; font-weight:700; min-height:36px; }
+.bets-log { margin-top:8px; max-height:140px; overflow:auto; background:rgba(0,0,0,0.12); padding:6px; border-radius:8px; }
+.bets-log-pre { font-family: monospace; font-size:12px; color:#ffd; }
+
+.plinko-panel { display:flex; flex-direction:column; gap:8px; width:60%; }
+.plinko-controls { display:flex; gap:8px; align-items:center; margin-top:6px; }
+.plinko-payouts { font-size:13px; color:var(--muted); margin-top:6px; }
+
+.brainrot-zone { margin-left:18px; width:35%; background:rgba(255,255,255,0.02); padding:8px; border-radius:8px; }
+
+/* Brainrot overlays (canvas wrappers) */
+.brainrot-canvas {
+  position: fixed;
+  z-index: 99999;
+  width: 360px;
+  height: 200px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: center;
+  opacity: 0.95;
+  border: 2px solid rgba(255,255,255,0.06);
+}
+
+/* Small responsive tweak */
+@media (max-width: 900px) {
+  .plinko-panel { width: 100%; }
+  .brainrot-zone { width: 100%; margin-left: 0; }
+  .brainrot-canvas { width: 270px; height: 160px; }
+}
